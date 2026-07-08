@@ -3,9 +3,11 @@ import 'package:flutter_project/model/product_model.dart';
 import 'package:flutter_project/productcontroller.dart';
 class ProductCard extends StatelessWidget {
   final Products product;
+  final VoidCallback onDelete;
   const ProductCard({
     super.key,
-    required this.product
+    required this.product,
+    required this.onDelete
   });
 
   @override
@@ -41,7 +43,11 @@ class ProductCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   IconButton(onPressed: () {}, icon: Icon(Icons.edit,color: Colors.blue,)),
-                  IconButton(onPressed: () {}, icon: Icon(Icons.delete,color: Colors.red),),
+                  IconButton(
+                    onPressed:onDelete,
+                    icon: Icon(Icons.delete,
+                    color: Colors.red),),
+                    
                 ],
               ),
             ],
