@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project/MyApp.dart';
+
+import 'package:flutter_project/homescreen.dart';
 
 class Myapp extends StatelessWidget {
   const Myapp({super.key});
@@ -10,7 +11,7 @@ class Myapp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
        title: "Test app",
        
-      home: myapp(),
+      home: HomeScreen(),
     );
   }
 }
