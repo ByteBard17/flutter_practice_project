@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project/Material_Page.dart';
-import 'package:flutter_project/MyApp.dart';
+import 'package:flutter_project/app.dart';
 
 void main() {
-  runApp(const Myapp());
+  runApp(const TaskManager());
 }
