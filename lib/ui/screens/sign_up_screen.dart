@@ -5,7 +5,7 @@ import 'package:flutter_project/ui/screens/background_screen.dart';
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
-  static const String name='/sign_up';
+  static const String name='/sign-up';
 
   @override
   State<SignUpScreen> createState() => _SignInScreenState();

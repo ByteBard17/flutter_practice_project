@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_project/ui/screens/background_screen.dart';
+import 'package:flutter_project/ui/screens/forgot_pass_email_screen.dart';
+import 'package:flutter_project/ui/screens/main_bottom_nav_holder_screen.dart';
 import 'package:flutter_project/ui/screens/sign_up_screen.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -27,7 +29,7 @@ class _SignInScreenState extends State<SignInScreen> {
             SizedBox(height: 56,),
             Text(
               'Get Started With',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 25),
+              style: Theme.of(context).textTheme.titleLarge
             ),
             SizedBox(height: 10,),
             TextFormField(
@@ -51,9 +53,7 @@ class _SignInScreenState extends State<SignInScreen> {
             Center(
               child: RichText(
                 text:TextSpan(
-                  style: TextStyle(
-                    color: Colors.grey
-                  ),
+                  style:Theme.of(context).textTheme.bodyMedium,
                   text: "Don't have an account? ",
                   children: [
                     TextSpan(
@@ -72,8 +72,12 @@ class _SignInScreenState extends State<SignInScreen> {
       ),
     );
   }
-  void _onTapSignInButton(){}
-  void _onTapForgotPasswordButton(){}
+  void _onTapSignInButton(){
+    Navigator.pushReplacementNamed(context, MainBottomNavHolderScreen.name);
+  }
+  void _onTapForgotPasswordButton(){
+    Navigator.pushNamed(context, ForgotPassEmailScreen.name);
+  }
   void _onTapSignUpButton(){
     Navigator.pushNamed(context, SignUpScreen.name);
   } 
