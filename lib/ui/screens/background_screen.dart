@@ -12,7 +12,9 @@ class BackgroundScreen extends StatelessWidget {
       
       body: Stack(
         children: [
-          SvgPicture.asset(AssetPaths.backgroundSvg,fit: BoxFit.cover,),
+          SvgPicture.asset(AssetPaths.backgroundSvg,
+          width: double.infinity,
+          fit: BoxFit.fill,),
          SafeArea(child: child)
         ],
       ),

@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_project/ui/screens/new_task_list_screen.dart';
+import 'package:flutter_project/widgets/task_card.dart';
+
+class ProgressTaskListScreen extends StatefulWidget {
+  const ProgressTaskListScreen({super.key});
+
+  @override
+  State<ProgressTaskListScreen> createState() => _ProgressTaskListScreenState();
+}
+
+class _ProgressTaskListScreenState extends State<ProgressTaskListScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      
+      body: SingleChildScrollView(
+        child: Column(
+          spacing: 8,
+          children: [
+            SizedBox(), 
+            ListView.builder(
+              itemCount: 20,
+              primary: false,
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              itemBuilder: ((context, index) =>  TaskCard(color: Colors.pink,text: 'Progress',))
+               )
+            
+            ],
+        ),
+      ),
+    );
+  }
+}

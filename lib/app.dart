@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project/ui/screens/add_task_screen.dart';
 import 'package:flutter_project/ui/screens/forgot_pass_email_screen.dart';
 import 'package:flutter_project/ui/screens/forgot_pass_verify_otp_screen.dart';
 import 'package:flutter_project/ui/screens/main_bottom_nav_holder_screen.dart';
 import 'package:flutter_project/ui/screens/new_pass_set_screen.dart';
+import 'package:flutter_project/ui/screens/new_task_list_screen.dart';
 import 'package:flutter_project/ui/screens/sign_in_screen.dart';
 import 'package:flutter_project/ui/screens/sign_up_screen.dart';
 import 'package:flutter_project/ui/screens/splash_screen.dart';
+import 'package:flutter_project/ui/screens/update_profile_screen.dart';
 
 class TaskManager extends StatelessWidget {
   const TaskManager({super.key});
@@ -58,7 +61,9 @@ class TaskManager extends StatelessWidget {
             ),
           ),
         ),
+      scaffoldBackgroundColor: Colors.green.shade50,
       ),
+      
       initialRoute:SplashScreen.name,
       routes: <String, WidgetBuilder>{
         SplashScreen.name: (_) => SplashScreen(),
@@ -67,7 +72,10 @@ class TaskManager extends StatelessWidget {
         ForgotPassEmailScreen.name: (_) => ForgotPassEmailScreen(),
         ForgotPassVerifyOtpScreen.name: (_)=>ForgotPassVerifyOtpScreen(),
         NewPassSetScreen.name:(_)=> NewPassSetScreen(),
-        MainBottomNavHolderScreen.name:(_)=>MainBottomNavHolderScreen()
+        MainBottomNavHolderScreen.name:(_)=>MainBottomNavHolderScreen(),
+        NewTaskListScreen.name:(_)=>NewTaskListScreen(),
+        AddTaskScreen.name:(_)=>AddTaskScreen(),
+        UpdateProfileScreen.name:(_)=>UpdateProfileScreen()
       },
     );
   }
