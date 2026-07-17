@@ -1,6 +1,8 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_project/data/model/user_model.dart';
 import 'package:flutter_project/data/service/network_caller.dart';
+import 'package:flutter_project/ui/controller/auth_controller.dart';
 import 'package:flutter_project/ui/screens/background_screen.dart';
 import 'package:flutter_project/ui/screens/forgot_pass_email_screen.dart';
 import 'package:flutter_project/ui/screens/main_bottom_nav_holder_screen.dart';
@@ -121,6 +123,9 @@ class _SignInScreenState extends State<SignInScreen> {
       };
       NetworkResponse response= await NetworCaller().postRequest('abc', body);
       if(response.isSuccess){
+        UserModel usermodel=UserModel.fromJson(response.body['data']);
+        String usertoken=response.body['token'];
+        await AuthController.saveUserData(usertoken, usermodel);
        //navigation to main screen
       }
       else{

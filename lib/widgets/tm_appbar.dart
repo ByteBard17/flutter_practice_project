@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project/ui/controller/auth_controller.dart';
+import 'package:flutter_project/ui/screens/sign_in_screen.dart';
 import 'package:flutter_project/ui/screens/update_profile_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 class TM_Appbar extends StatelessWidget implements PreferredSizeWidget{
 
   final bool enableNavigation;
@@ -32,6 +35,12 @@ class TM_Appbar extends StatelessWidget implements PreferredSizeWidget{
           ],
         ),
       ),
+      actions: [
+        IconButton(onPressed: () async {
+          await AuthController.clearUserData();
+          Navigator.pushNamedAndRemoveUntil(context, SignInScreen.name, (predicate)=>false);
+        }, icon: Icon(Icons.logout))
+      ],
     );
   }
   

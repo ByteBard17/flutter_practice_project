@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_project/ui/controller/auth_controller.dart';
 import 'package:flutter_project/ui/screens/background_screen.dart';
 import 'package:flutter_project/ui/screens/sign_in_screen.dart';
 import 'package:flutter_project/ui/utils/asset_paths.dart';
@@ -23,6 +24,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
  Future<void> movetonextscreen()async{
     await Future.delayed(Duration(seconds: 2));
+    if(await AuthController.isUserAlreadyLoggedIn()){
+     AuthController.getUserData();
+      //go to main page directly
+    }
     Navigator.pushReplacement(
       context, 
       MaterialPageRoute(
