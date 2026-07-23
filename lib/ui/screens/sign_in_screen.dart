@@ -1,11 +1,14 @@
+import 'package:email_validator/email_validator.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_project/data/model/user_model.dart';
 import 'package:flutter_project/data/service/network_caller.dart';
+import 'package:flutter_project/data/urls.dart';
 import 'package:flutter_project/ui/controller/auth_controller.dart';
 import 'package:flutter_project/ui/screens/background_screen.dart';
 import 'package:flutter_project/ui/screens/forgot_pass_email_screen.dart';
 import 'package:flutter_project/ui/screens/main_bottom_nav_holder_screen.dart';
+import 'package:flutter_project/ui/screens/new_task_list_screen.dart';
 import 'package:flutter_project/ui/screens/sign_up_screen.dart';
 import 'package:flutter_project/widgets/snackbar.dart';
 
@@ -48,6 +51,10 @@ class _SignInScreenState extends State<SignInScreen> {
                     if(value?.isEmpty ??true ){
                        return 'Please enter your email.';
                     }
+                    if(!EmailValidator.validate(value!)){
+                      return "Please enter a valid email";
+                    }
+                    return null;
                 },
                 decoration: InputDecoration(
                   hintText: 'Email',
@@ -62,6 +69,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   if(value!.length<6){
                     return 'Password must have atleast 6 characters';
                   }
+                  return null;
                 },
                 decoration: InputDecoration(
                   hintText: 'Password'
@@ -69,9 +77,13 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               SizedBox(height: 20,),
               Center(
-                child: FilledButton(
-                  onPressed: _onTapSignInButton,
-                 child: Icon(Icons.arrow_circle_right_outlined)),
+                child: Visibility(
+                  visible: signinprogress==false,
+                  replacement: Center(child: CircularProgressIndicator(),),
+                  child: FilledButton(
+                    onPressed: _onTapSignInButton,
+                   child: Icon(Icons.arrow_circle_right_outlined)),
+                ),
               ),
               SizedBox(height: 20,),
               Center(child: TextButton(onPressed: _onTapForgotPasswordButton, child: Text('Forgot Password?',style: TextStyle(color: Colors.grey),))),
@@ -99,11 +111,10 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
   void _onTapSignInButton(){
-   Navigator.pushReplacementNamed(context, MainBottomNavHolderScreen.name);
-  //  if(_formkey.currentState!.validate()){
-  //   //call api
-  //   _signIn();
-  //  }
+  
+   if(_formkey.currentState!.validate()){
+    _signIn();
+   }
   }
   void _onTapForgotPasswordButton(){
     Navigator.pushNamed(context, ForgotPassEmailScreen.name);
@@ -121,18 +132,23 @@ class _SignInScreenState extends State<SignInScreen> {
         "email":_emailController.text,
         "password":_passwordController.text,
       };
-      NetworkResponse response= await NetworCaller().postRequest('abc', body);
+      NetworkResponse response= await NetworkCaller.postRequest(Urls.signinurl, body);
       if(response.isSuccess){
         UserModel usermodel=UserModel.fromJson(response.body['data']);
         String usertoken=response.body['token'];
         await AuthController.saveUserData(usertoken, usermodel);
-       //navigation to main screen
+        showsnackbar(context, 'Login Successfull');
+        Navigator.pushNamedAndRemoveUntil(context, MainBottomNavHolderScreen.name , (predicate)=>false);
+
       }
       else{
+        signinprogress=false;
+      setState(() {});
         showsnackbar(context, response.errorMessage);
       }
+      
   }
 
-
+  
 
 }

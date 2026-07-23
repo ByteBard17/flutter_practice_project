@@ -19,13 +19,13 @@ class _ProgressTaskListScreenState extends State<ProgressTaskListScreen> {
           spacing: 8,
           children: [
             SizedBox(), 
-            ListView.builder(
-              itemCount: 20,
-              primary: false,
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemBuilder: ((context, index) =>  TaskCard(color: Colors.pink,text: 'Progress',))
-               )
+            // ListView.builder(
+            //   itemCount: 20,
+            //   primary: false,
+            //   physics: NeverScrollableScrollPhysics(),
+            //   shrinkWrap: true,
+            //   itemBuilder: ((context, index) =>  TaskCard(color: Colors.pink,text: 'Progress', taskmodel: null,))
+            //    )
             
             ],
         ),

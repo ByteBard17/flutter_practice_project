@@ -19,13 +19,13 @@ class _CompletedTaskListScreenState extends State<CompletedTaskListScreen> {
           spacing: 8,
           children: [
             SizedBox(), 
-            ListView.builder(
-              itemCount: 20,
-              primary: false,
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemBuilder: ((context, index) =>  TaskCard(color: Colors.orange,text: 'Completed',))
-               )
+            // ListView.builder(
+            //   itemCount: 20,
+            //   primary: false,
+            //   physics: NeverScrollableScrollPhysics(),
+            //   shrinkWrap: true,
+            //   itemBuilder: ((context, index) =>  TaskCard(color: Colors.orange,text: 'Completed', taskmodel: null,))
+            //    )
             
             ],
         ),

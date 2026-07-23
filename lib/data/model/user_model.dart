@@ -1,25 +1,27 @@
 class UserModel {
   final String id;
   final String email;
-  final String firstName;
-  final String lastName;
-  final String mobile;
+  final String? firstName;
+  final String? lastName;
+  final String? mobile;
+  final String? createdDate;
 
   UserModel({
     required this.id,
     required this.email,
-    required this.firstName,
-    required this.lastName,
-    required this.mobile,
+    this.firstName,
+    this.lastName,
+    required this.mobile, this.createdDate,
   });
 
   factory UserModel.fromJson(Map<String,dynamic> jsonData){
     return UserModel(
-      id:  jsonData['id'], 
+      id:  jsonData['_id'], 
       email: jsonData['email'],
       firstName: jsonData['firstName'],
       lastName: jsonData['lastName'],
-      mobile: jsonData['mobile']
+      mobile: jsonData['mobile'],
+      createdDate: jsonData['createdDate']
     ) ;
   }
 

@@ -4,8 +4,9 @@ import 'package:flutter_project/data/model/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 class AuthController {
   
-  static String _tokenkey='token';
-  static String _userkey='user';
+  static final String _tokenkey='token';
+  static final String _userkey='user';
+  
   static String? accessToken;
   static UserModel? user;  
 

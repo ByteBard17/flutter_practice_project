@@ -19,13 +19,13 @@ class _CancelledTaskListScreenState extends State<CancelledTaskListScreen> {
           spacing: 8,
           children: [
             SizedBox(), 
-            ListView.builder(
-              itemCount: 20,
-              primary: false,
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemBuilder: ((context, index) =>  TaskCard(color: Colors.red,text: 'Cancelled',))
-               )
+            // ListView.builder(
+            //   itemCount: 20,
+            //   primary: false,
+            //   physics: NeverScrollableScrollPhysics(),
+            //   shrinkWrap: true,
+            //   itemBuilder: ((context, index) =>  TaskCard(color: Colors.red,text: 'Cancelled', taskmodel: null,))
+            //    )
             
             ],
         ),

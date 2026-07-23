@@ -1,11 +1,12 @@
 
   import 'package:flutter/material.dart';
+import 'package:flutter_project/data/model/task_model.dart';
 
 class TaskCard extends StatelessWidget {
   final Color? color;
   final String? text;
-  const TaskCard({super.key,required this.color,required this.text});
-
+  const TaskCard({super.key,required this.color,required this.text, required this.taskmodel,});
+  final TaskModel taskmodel;
   @override
   Widget build(BuildContext context) {
     
@@ -14,13 +15,13 @@ class TaskCard extends StatelessWidget {
           margin: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
           elevation: 0,
           child: ListTile(
-            title: Text('Title of the Task'),
+            title: Text(taskmodel.title),
             subtitle: Column(
               spacing: 3,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Description of the task'),
-                Text('12.2.2025'),
+                Text(taskmodel.description),
+                Text(taskmodel.createdDate),
                 SizedBox(height: 6),
                 Row(
                   children: [

@@ -35,6 +35,8 @@ dependencies:
   flutter_svg: ^2.3.0
   pin_code_fields: ^9.4.0
   shared_preferences: ^2.5.5
+  email_validator: ^3.0.0
+  intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_project/ui/controller/auth_controller.dart';
 import 'package:flutter_project/ui/screens/background_screen.dart';
+import 'package:flutter_project/ui/screens/main_bottom_nav_holder_screen.dart';
 import 'package:flutter_project/ui/screens/sign_in_screen.dart';
 import 'package:flutter_project/ui/utils/asset_paths.dart';
 import 'package:flutter_svg/svg.dart';
@@ -26,13 +27,9 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(Duration(seconds: 2));
     if(await AuthController.isUserAlreadyLoggedIn()){
      AuthController.getUserData();
-      //go to main page directly
+     Navigator.pushNamedAndRemoveUntil(context, MainBottomNavHolderScreen.name, (predicate)=>false);
     }
-    Navigator.pushReplacement(
-      context, 
-      MaterialPageRoute(
-        builder: (context)=>const SignInScreen()),
-        );
+   
   }
   @override
   Widget build(BuildContext context) {

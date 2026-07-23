@@ -1,3 +1,4 @@
+import 'package:email_validator/email_validator.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_project/data/service/network_caller.dart';
@@ -45,6 +46,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   if(value?.isEmpty ?? true ){
                     return "enter a valid email add:";
                   } 
+                  if(EmailValidator.validate(value!)==false){
+                    return 'Enter a valid Email account'; 
+                  }
                   else{
                     return null;
                   }
@@ -101,15 +105,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
               Center(
                 child: Visibility(
                   visible: signupinprogress==false,
-                  child: Visibility(
-                    visible: signupinprogress=false,
-                    replacement: Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                    child: FilledButton(
-                      onPressed: _onTapSignUpButton,
-                      child: Icon(Icons.arrow_circle_right_outlined),
-                    ),
+                  replacement: Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                  child: FilledButton(
+                    onPressed: _onTapSignUpButton,
+                    child: Icon(Icons.arrow_circle_right_outlined),
                   ),
                 ),
               ),
@@ -144,8 +145,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void _onTapSignUpButton() {
     if(_formkey.currentState!.validate()){
       _signUp();
-      
     }
+    Navigator.pop(context);
   }
   Future<void> _signUp()async{
     signupinprogress=true;
@@ -157,7 +158,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         "mobile":mobileController.text,
         "password":passwordController.text,
     };
-    NetworkResponse response=await NetworCaller().postRequest(Urls.registrationurl, body);
+    NetworkResponse response=await NetworkCaller.postRequest(Urls.registrationurl, body);
     signupinprogress=false;
     setState(() {
     
