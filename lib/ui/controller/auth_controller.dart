@@ -14,7 +14,8 @@ class AuthController {
     SharedPreferences sharedPreferences=await SharedPreferences.getInstance();
     sharedPreferences.setString(_tokenkey, token);
     sharedPreferences.setString(_userkey, (jsonEncode(usermodel.toJson())));
-
+    accessToken=token;
+    user=usermodel;
   }
 
   static Future<void> getUserData()async{

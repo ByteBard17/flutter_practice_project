@@ -11,13 +11,16 @@ class UserModel {
     required this.email,
     this.firstName,
     this.lastName,
-    required this.mobile, this.createdDate,
+    this.mobile, this.createdDate,
   });
+  String get fullname{
+    return '$firstName $lastName';
+  }
 
   factory UserModel.fromJson(Map<String,dynamic> jsonData){
     return UserModel(
-      id:  jsonData['_id'], 
-      email: jsonData['email'],
+      id:  jsonData['_id']?? '', 
+      email: jsonData['email']?? '',
       firstName: jsonData['firstName'],
       lastName: jsonData['lastName'],
       mobile: jsonData['mobile'],

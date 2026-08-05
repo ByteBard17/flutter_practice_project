@@ -32,7 +32,10 @@ class _NewTaskListScreenState extends State<NewTaskListScreen> {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          Navigator.pushNamed(context, AddTaskScreen.name);
+          Navigator.pushNamed(context, AddTaskScreen.name).then((_){
+            _getNewTaskList();
+            _getTaskCountList();
+          });
         },
         child: Icon(Icons.add),
       ),
@@ -51,9 +54,13 @@ class _NewTaskListScreenState extends State<NewTaskListScreen> {
                 physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: ((context, index) => TaskCard(
-                  text: 'New',
+                  text: _newTaskList[index].status,
                   color: Colors.green,
                   taskmodel: _newTaskList[index],
+                  refreshlist: (){
+                      _getNewTaskList();
+                      _getTaskCountList();
+                  },
                 )),
               ),
             ),

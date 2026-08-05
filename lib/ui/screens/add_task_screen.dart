@@ -9,8 +9,9 @@ import 'package:flutter_project/widgets/tm_appbar.dart';
 class AddTaskScreen extends StatefulWidget {
   static String name = '/add_task_screen';
 
-  const AddTaskScreen({super.key});
+  const AddTaskScreen(  {super.key});
 
+  
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
 }
@@ -110,6 +111,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     if(response.isSuccess){
         showsnackbar(context, 'Task Created Successfully');
         Navigator.pop(context);
+        
     }
     else{
       showsnackbar(context, response.errorMessage);

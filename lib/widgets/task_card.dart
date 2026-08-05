@@ -1,12 +1,23 @@
 
   import 'package:flutter/material.dart';
 import 'package:flutter_project/data/model/task_model.dart';
+import 'package:flutter_project/data/service/network_caller.dart';
+import 'package:flutter_project/data/urls.dart';
+import 'package:flutter_project/widgets/snackbar.dart';
 
-class TaskCard extends StatelessWidget {
+class TaskCard extends StatefulWidget {
   final Color? color;
   final String? text;
-  const TaskCard({super.key,required this.color,required this.text, required this.taskmodel,});
+  const TaskCard({super.key, this.color, this.text, required this.taskmodel, required this.refreshlist,});
   final TaskModel taskmodel;
+  final VoidCallback refreshlist;
+  @override
+  State<TaskCard> createState() => _TaskCardState();
+}
+
+class _TaskCardState extends State<TaskCard> {
+   bool _changeStatusInProgress=false;
+
   @override
   Widget build(BuildContext context) {
     
@@ -15,13 +26,13 @@ class TaskCard extends StatelessWidget {
           margin: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
           elevation: 0,
           child: ListTile(
-            title: Text(taskmodel.title),
+            title: Text(widget.taskmodel.title),
             subtitle: Column(
               spacing: 3,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(taskmodel.description),
-                Text(taskmodel.createdDate),
+                Text(widget.taskmodel.description),
+                Text(widget.taskmodel.createdDate),
                 SizedBox(height: 6),
                 Row(
                   children: [
@@ -30,20 +41,24 @@ class TaskCard extends StatelessWidget {
                         vertical: 1,
                         horizontal: 10,
                       ),
-                      label: Text(text??'', style: TextStyle(color: Colors.white)),
+                      label: Text(widget.taskmodel.status, style: TextStyle(color: Colors.white)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(23),
                       ),
-                      backgroundColor:color,
+                      backgroundColor:StatusColor(),
                     ),
                     Spacer(),
                     IconButton(
                       onPressed: () {},
                       icon: Icon(Icons.delete, color: Colors.red),
                     ),
-                    IconButton(
-                      onPressed: () {},
-                      icon: Icon(Icons.edit, color: Colors.blueGrey),
+                    Visibility(
+                      visible: _changeStatusInProgress==false,
+                      replacement: CircularProgressIndicator(),
+                      child: IconButton(
+                        onPressed: () {_showChangeStatusDialogue(widget.taskmodel.status);},
+                        icon: Icon(Icons.edit, color: Colors.blueGrey),
+                      ),
                     ),
                   ],
                 ),
@@ -52,6 +67,84 @@ class TaskCard extends StatelessWidget {
           ),
         );
       }
-    
-  }
+       Color StatusColor(){
+        switch(widget.taskmodel.status){
+          case 'New':return Colors.green;
+          case 'Progress': return Colors.amber;
+          case 'Cancelled': return Colors.blue;
+          case 'Completed': return Colors.deepPurple;
+          default:return Colors.black;
+        }
+      }
+
+      void _showChangeStatusDialogue(String status){
+          showDialog(context: context,
+            builder: (ctx){
+              return AlertDialog(
+                title: Text('Change Status'),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ListTile(
+                      title: Text("New"),
+                      trailing: isCurrentStatus("New")? Icon(Icons.done): null,
+                      onTap: (){
+                       onTapChangeStatus('New');}
+                    ),
+                    ListTile(
+                      title: Text("Progress"),
+                      trailing: isCurrentStatus("Progress")? Icon(Icons.done): null,
+                      onTap: (){
+                         onTapChangeStatus('Progress');}
+                    ),
+                    ListTile(
+                      title: Text("Cancelled"),
+                      trailing: isCurrentStatus("Cancelled")? Icon(Icons.done): null,
+                      onTap: (){
+                         onTapChangeStatus('Cancelled');}
+                    ),
+                    ListTile(
+                      title: Text("Completed"),
+                      trailing: isCurrentStatus("Completed")? Icon(Icons.done): null,
+                      onTap: (){
+                        onTapChangeStatus('Completed');
+                      }
+                    ),
+                    
+                  ],
+                ),
+              );
+          }
+          );
+      }
+      void onTapChangeStatus(String status){ 
+                       if(isCurrentStatus(status))return;  
+                         Navigator.pop(context);
+                        
+                      _changeStatus(status);
+      }
+
+      bool isCurrentStatus(String status){
+            return widget.taskmodel.status==status;
+      }
+      
+      Future<void> _changeStatus(String status)async{
+      
+        _changeStatusInProgress=true;
+        setState(() {});
+        final NetworkResponse response=await NetworkCaller.getResponse(Urls.changeTaskStatus(widget.taskmodel.id, status));
+        if(response.isSuccess){
+          _changeStatusInProgress=false;
+          setState(() {});
+          widget.refreshlist();
+         
+        }
+        else{
+          _changeStatusInProgress=false;
+          setState(() {});
+          showsnackbar(context, response.errorMessage);
+        }
+      }
+
+}
 

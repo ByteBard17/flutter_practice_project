@@ -22,15 +22,19 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     movetonextscreen();
   }
-
- Future<void> movetonextscreen()async{
-    await Future.delayed(Duration(seconds: 2));
-    if(await AuthController.isUserAlreadyLoggedIn()){
-     AuthController.getUserData();
-     Navigator.pushNamedAndRemoveUntil(context, MainBottomNavHolderScreen.name, (predicate)=>false);
+Future<void> movetonextscreen()async{
+  await Future.delayed(Duration(seconds: 2));
+  if(await AuthController.isUserAlreadyLoggedIn()){
+    await AuthController.getUserData();  // ✅ Added await
+    if(AuthController.user != null) {    // ✅ Added check
+      Navigator.pushNamedAndRemoveUntil(context, MainBottomNavHolderScreen.name, (predicate)=>false);
+    } else {
+      Navigator.pushNamedAndRemoveUntil(context, SignInScreen.name, (predicate)=>false);
     }
-   
+  } else {
+    Navigator.pushNamedAndRemoveUntil(context, SignInScreen.name, (predicate)=>false);  // ✅ Added else
   }
+}
   @override
   Widget build(BuildContext context) {
     return  Scaffold(

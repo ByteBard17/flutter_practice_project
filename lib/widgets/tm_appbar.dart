@@ -27,9 +27,9 @@ class TM_Appbar extends StatelessWidget implements PreferredSizeWidget{
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Md Sazid Hossan',
+                Text(AuthController.user?.fullname ?? '',
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.white)),
-                Text('sazidhossan17@gmail.com',style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white),)
+                Text(AuthController.user?.email ?? '',style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white),)
               ],
             )
           ],

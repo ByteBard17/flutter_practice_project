@@ -12,7 +12,9 @@ import 'package:flutter_project/ui/screens/update_profile_screen.dart';
 
 class TaskManager extends StatelessWidget {
   const TaskManager({super.key});
-
+  
+  static final GlobalKey<NavigatorState> navigatorkey=GlobalKey<NavigatorState>();
+  
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

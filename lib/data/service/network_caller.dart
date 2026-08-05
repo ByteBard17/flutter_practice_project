@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter_project/app.dart';
 import 'package:flutter_project/ui/controller/auth_controller.dart';
+import 'package:flutter_project/ui/screens/sign_in_screen.dart';
 import 'package:http/http.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +21,17 @@ class NetworkCaller {
           responseCode: response.statusCode,
           body: decodedData,
         );
-      } else {
+      }
+      else if(response.statusCode==401){
+        AuthController.clearUserData();
+        _onUnAuthorize();
+        return NetworkResponse(
+          isSuccess: false,
+          responseCode: response.statusCode,
+          errorMessage: 'Un Authorized!'
+        );
+      }
+       else {
         return NetworkResponse(
           isSuccess: false,
           responseCode: response.statusCode,
@@ -74,6 +86,11 @@ class NetworkCaller {
         errorMessage: e.toString(),
       );
     }
+  }
+
+  static void _onUnAuthorize(){
+    Navigator.pushNamed(TaskManager.navigatorkey.currentContext!, SignInScreen.name);
+
   }
 
  static void _logRequest(String url, {Map<String, dynamic>? body}) {
