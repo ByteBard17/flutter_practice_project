@@ -11,4 +11,6 @@ class Urls{
   static String getCancelledTaskurl='$_baseUrl/listTaskByStatus/Cancelled';
   static String getTaskCounturl='$_baseUrl/taskStatusCount';
   static String changeTaskStatus(String taskId,String status)=>'$_baseUrl/updateTaskStatus/$taskId/$status'; 
+  static String deletetask(String taskid)=>'$_baseUrl/deleteTask/$taskid';
+
 }

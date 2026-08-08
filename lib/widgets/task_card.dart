@@ -17,6 +17,7 @@ class TaskCard extends StatefulWidget {
 
 class _TaskCardState extends State<TaskCard> {
    bool _changeStatusInProgress=false;
+   bool _deleteInProgress=false;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +50,9 @@ class _TaskCardState extends State<TaskCard> {
                     ),
                     Spacer(),
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                      onTapDelete();
+                      },
                       icon: Icon(Icons.delete, color: Colors.red),
                     ),
                     Visibility(
@@ -76,6 +79,22 @@ class _TaskCardState extends State<TaskCard> {
           default:return Colors.black;
         }
       }
+
+      Future<void> onTapDelete()async{
+        _deleteInProgress=true;
+        setState(() {});
+        NetworkResponse response=await NetworkCaller.getResponse(Urls.deletetask(widget.taskmodel.id));
+        if(response.isSuccess){
+          showsnackbar(context, "deleted successfully");
+          widget.refreshlist();
+        }
+        else{
+          showsnackbar(context, response.errorMessage);
+        }
+      _deleteInProgress=false;
+      setState(() {});
+      }
+
 
       void _showChangeStatusDialogue(String status){
           showDialog(context: context,
