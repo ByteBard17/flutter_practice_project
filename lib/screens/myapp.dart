@@ -12,8 +12,11 @@ class _MyappState extends State<Myapp> {
  
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home:Counterhomepage()
+    return CounterControllerInheritedWidget(
+      counterController: CounterController(),
+      child: MaterialApp(
+        home:Counterhomepage()
+      ),
     );
   }
 }

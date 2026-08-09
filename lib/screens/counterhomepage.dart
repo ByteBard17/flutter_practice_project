@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-CounterController counterController=CounterController();
-
 class Counterhomepage extends StatefulWidget {
   const Counterhomepage({super.key});
 
@@ -9,15 +7,15 @@ class Counterhomepage extends StatefulWidget {
   State<Counterhomepage> createState() => _CounterhomepageState();
 }
 
- 
 class _CounterhomepageState extends State<Counterhomepage> {
-
+  int counter = 0;
   @override
   Widget build(BuildContext context) {
+    CounterController counterController=CounterControllerInheritedWidget.getObject(context).counterController;
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          counterController.counterincrement();
+            counterController.incrementcount();
         },
         child: Icon(Icons.add),
       ),
@@ -32,21 +30,16 @@ class _CounterhomepageState extends State<Counterhomepage> {
           children: [
             Text('Counter'),
             ListenableBuilder(
-              
               listenable: counterController, 
-              builder: (BuildContext context, Widget? child) { 
+              builder: (BuildContext context, Widget? child) {
 
-              return Text("${counterController.count}");
-
-               },
-              ),
+           return Text("${CounterControllerInheritedWidget.getObject(context).counterController.count}");
+                },
+            ),
             FilledButton(
               onPressed: () {
                 Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => 
-                    SettingsPage()),
+                  context,MaterialPageRoute(builder: (context) => SettingsPage()),
                 );
               },
               child: Text('Go To Settings'),
@@ -60,7 +53,6 @@ class _CounterhomepageState extends State<Counterhomepage> {
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key,});
- 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
 }
@@ -68,10 +60,13 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
+    CounterController counterController=CounterControllerInheritedWidget.getObject(context).counterController;
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: (){
-            counterController.counterincrement();
+          setState(() {
+          counterController.incrementcount();
+          });
           },
         child: Icon(Icons.add),
       ),
@@ -85,13 +80,12 @@ class _SettingsPageState extends State<SettingsPage> {
           mainAxisAlignment: .center,
           children: [
             Text('Counter'),
-            ListenableBuilder(
-              
-              listenable: counterController, 
-              builder: (BuildContext context, Widget? child) {  
-              return Text("${counterController.count}");
+            ListenableBuilder(listenable: counterController, builder: (BuildContext context, Widget? child) 
+            {
+         return Text("${counterController.count}");
+
               },
-              )
+          )
           
           
           ])),
@@ -101,9 +95,21 @@ class _SettingsPageState extends State<SettingsPage> {
 
 class CounterController extends ChangeNotifier{
     int count=0;
-
-    void counterincrement(){
-      count++;
+    void incrementcount(){
       notifyListeners();
+      count++;
     }
+}
+class CounterControllerInheritedWidget extends InheritedWidget{
+  final CounterController counterController;
+  CounterControllerInheritedWidget({required super.child, required this.counterController});
+
+  @override
+  bool updateShouldNotify(covariant InheritedWidget oldWidget) {
+    return true;
+  }
+  static CounterControllerInheritedWidget getObject(BuildContext context){
+    return context.dependOnInheritedWidgetOfExactType<CounterControllerInheritedWidget>()!;
+  }
+  
 }
