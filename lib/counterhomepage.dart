@@ -60,7 +60,7 @@ class SettingsPage extends StatefulWidget {
 class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
-    CounterController counterController=CounterControllerInheritedWidget.getObject(context).counterController;
+    CounterController counterController=context.dependOnInheritedWidgetOfExactType<CounterControllerInheritedWidget>()!.counterController;
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: (){
